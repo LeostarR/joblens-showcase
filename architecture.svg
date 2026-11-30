@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>JobLens architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .group { fill: #f8fafc; stroke: #94a3b8; stroke-dasharray: 6 4; }
+      .group-label { font-size: 12px; font-weight: 600; fill: #64748b; letter-spacing: 0.04em; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+      .store { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.4; }
+      .model { fill: #fdf4ff; stroke: #a21caf; stroke-width: 1.4; }
+      .ext { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .title { font-size: 14px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .sub { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #475569; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .label { font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="490" fill="#ffffff"/>
+
+  <!-- Groups -->
+  <rect class="group" x="10" y="10" width="395" height="110" rx="10"/>
+  <text class="group-label" x="22" y="29">YOUR MACHINE</text>
+  <rect class="group" x="450" y="10" width="620" height="390" rx="10"/>
+  <text class="group-label" x="462" y="29">AWS</text>
+
+  <!-- Row 1 -->
+  <rect class="box" x="25" y="40" width="160" height="60" rx="8"/>
+  <text class="title" x="105" y="65">Claude</text>
+  <text class="sub" x="105" y="83">Desktop or Code</text>
+
+  <rect class="box" x="230" y="40" width="160" height="60" rx="8"/>
+  <text class="title" x="310" y="65">MCP server + Skill</text>
+  <text class="sub" x="310" y="83">14 tools, over stdio</text>
+
+  <rect class="box" x="475" y="40" width="145" height="60" rx="8"/>
+  <text class="title" x="547" y="65">API Gateway</text>
+  <text class="sub" x="547" y="83">REST, API key</text>
+
+  <rect class="box" x="660" y="40" width="190" height="60" rx="8"/>
+  <text class="title" x="755" y="65">API Lambda</text>
+  <text class="sub" x="755" y="83">FastAPI · agent · advice</text>
+
+  <!-- Row 2 -->
+  <rect class="store" x="475" y="180" width="145" height="60" rx="8"/>
+  <text class="title" x="547" y="205">DynamoDB</text>
+  <text class="sub" x="547" y="223">source of truth</text>
+
+  <rect class="box" x="660" y="180" width="190" height="60" rx="8"/>
+  <text class="title" x="755" y="205">SQS</text>
+  <text class="sub" x="755" y="223">retries, dead-letter queue</text>
+
+  <rect class="store" x="880" y="180" width="175" height="60" rx="8"/>
+  <text class="title" x="967" y="205">Aurora PostgreSQL</text>
+  <text class="sub" x="967" y="223">pgvector · read model</text>
+
+  <!-- Row 3 -->
+  <rect class="model" x="475" y="310" width="145" height="70" rx="8"/>
+  <text class="title" x="547" y="336">Bedrock</text>
+  <text class="sub" x="547" y="354">Claude Haiku 4.5</text>
+  <text class="sub" x="547" y="369">Titan embeddings</text>
+
+  <rect class="box" x="660" y="310" width="190" height="70" rx="8"/>
+  <text class="title" x="755" y="336">Worker Lambda</text>
+  <text class="sub" x="755" y="354">fetch → extract → judge</text>
+  <text class="sub" x="755" y="369">→ copy → embed</text>
+
+  <!-- Outside AWS -->
+  <rect class="ext" x="660" y="425" width="190" height="50" rx="8"/>
+  <text class="title" x="755" y="455">Public job pages</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M185,70 L228,70"/>
+  <text class="label" x="207" y="62" text-anchor="middle">MCP</text>
+
+  <path class="edge" d="M390,70 L473,70"/>
+  <text class="label" x="428" y="62" text-anchor="middle">HTTPS</text>
+
+  <path class="edge" d="M620,70 L658,70"/>
+
+  <path class="edge" d="M690,100 L592,178"/>
+  <text class="label" x="628" y="134" text-anchor="end">conditional</text>
+  <text class="label" x="628" y="147" text-anchor="end">writes</text>
+
+  <path class="edge" d="M755,100 L755,178"/>
+  <text class="label" x="763" y="144">posting id</text>
+
+  <path class="edge" d="M850,60 L967,60 L967,178"/>
+  <text class="label" x="959" y="94" text-anchor="end">reads: filters,</text>
+  <text class="label" x="959" y="108" text-anchor="end">search, gaps,</text>
+  <text class="label" x="959" y="122" text-anchor="end">agent's tools</text>
+
+  <path class="edge" d="M755,240 L755,308"/>
+
+  <path class="edge" d="M680,310 L602,242"/>
+  <text class="label" x="634" y="290" text-anchor="end">status, CAS</text>
+
+  <path class="edge" d="M660,345 L622,345"/>
+
+  <path class="edge" d="M850,318 L930,242"/>
+  <text class="label" x="902" y="296">copy for</text>
+  <text class="label" x="902" y="309">reading</text>
+
+  <path class="edge" d="M755,380 L755,423"/>
+  <text class="label" x="763" y="417">SSRF-guarded fetch</text>
+</svg>
