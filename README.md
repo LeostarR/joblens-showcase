@@ -2,14 +2,18 @@
 
 JobLens checks job postings against your resume, from inside Claude. Paste links into Claude, and for each posting it answers three questions: **Can I apply? How well do I fit? What am I missing?**
 
-<!-- demo.gif goes here, after the recording: ![JobLens in Claude](media/demo.gif) -->
+![JobLens in Claude Desktop: five job links screened into the ones you can apply to, the one it is not sure of and the ones you can't, each ruled-out posting with the sentence that rules it out](media/demo.gif)
 
 ## What it does
 
 - **Can I apply?** The posting's hard constraints are extracted, each with the sentence it came from: term length, start date, degree, graduation, languages, work authorization and deadline. Plain rules compare them with yours. A posting you can't apply to is shown with the sentence that rules you out.
 - **How well do I fit?** Each requirement is judged met, partial or missing, with a quote from your resume as evidence. A quote that is not in the resume is rejected. The score is computed by code from the verdicts, not given by the model.
 - **What am I missing?** Gaps are counted by skill across all your postings, with the sentences that ask for each. Advice turns the top ones into a plan: a project, a resume line to rephrase, or a course.
-- **Ask about all your postings.** "Which postings I can apply to offer a housing stipend?" is answered by JobLens's own agent. It chooses between SQL filters, search over the postings' text and gap counts, and cites each posting it names.
+- **An agent for clients without a model of their own.** In Claude, Claude chains the tools itself. Any other client, such as a web page or `curl`, can ask JobLens's own agent instead (`POST /ask`). It chooses between SQL filters, search over the postings' text and gap counts, and cites each posting it names; a citation that did not come from one of its tools is removed.
+
+After screening, ask what to learn across the postings you can apply to:
+
+![Asking Claude which skills are missing most across the postings you can apply to: PyTorch first, in 4 postings and required in all of them, each skill with a sentence from a posting that asks for it](media/gaps.gif)
 
 You use it from Claude Desktop or Claude Code. JobLens is an MCP server with 14 tools, and a Skill tells Claude how to chain them: screen a batch, explain each posting you can't apply to, then plan what to learn.
 
